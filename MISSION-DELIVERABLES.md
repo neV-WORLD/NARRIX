@@ -1,23 +1,37 @@
-# NARRIX — état des travaux disponibles
+# NARRIX — état des livrables et de la bêta
 
-Dernière consolidation : 8 décembre 2026.
+Mise à jour : 8 décembre 2026.
 
-## Faits validés
-- NARRIX est un projet distinct de l’écosystème neV.WORLD.
-- La direction de nommage validée est **NARRIX — MANGA CREATION STUDIO**.
-- Le projet vise la création et la structuration de récits/mangas.
+## Identité et objectif
+- Nom : **NARRIX**.
+- Signature : **MANGA CREATION STUDIO**.
+- Projet distinct de neV.MANGA, destiné à accompagner la création et l'organisation de mangas et de récits.
 
-## État des livrables
-Les échanges de travail ont produit un cadrage initial et un périmètre provisoire. Le détail fonctionnel complet n'est pas suffisamment documenté dans les éléments accessibles pour être présenté comme une spécification approuvée.
+## Livrable logiciel vérifié
+La version **Studio Beta 0.7** existe dans le dépôt et son déploiement Render a été confirmé comme `live` le 8 décembre 2026.
 
-## À ne pas considérer comme validé
-- Architecture technique définitive.
-- Identité visuelle définitive.
-- Liste exhaustive des fonctionnalités.
-- Parcours utilisateur final.
+Fonctions présentes dans cette bêta :
+- création de projets Manga, Webtoon, Comic ou libres ;
+- pages au format portrait, paysage, webtoon ou carré ;
+- outils de dessin, formes, cases, bulles et texte ;
+- calques, visibilité des calques et navigation entre pages ;
+- import d'images ;
+- annulation et rétablissement ;
+- export d'une page en PNG et export du projet au format `.NRX`.
 
-## Prochaine étape
-Reconstituer le cahier des charges à partir des décisions confirmées, puis faire valider le périmètre avant toute implémentation.
+## Limites vérifiées
+- Les projets sont conservés dans le stockage local du navigateur.
+- Il n'existe pas encore de synchronisation cloud ni de stockage multi-appareils.
+- Aucun moteur de génération IA n'est connecté dans la bêta.
+- L'export et la réouverture du format `.NRX` doivent encore faire l'objet d'une recette complète sur plusieurs navigateurs et appareils.
 
-## Règle de publication
-Ce document publie les éléments effectivement établis et distingue explicitement les points encore provisoires. Il ne prétend pas qu'un prototype fonctionnel a été développé.
+## Statut
+**Bêta 0.7 publiée et déployée.** Il s'agit d'un prototype utilisable, pas d'une version de production achevée.
+
+## Prochaines vérifications
+1. Tester le cycle complet création → sauvegarde locale → fermeture → reprise.
+2. Tester l'export PNG et l'export/import `.NRX`.
+3. Vérifier le comportement sur mobile et sur plusieurs navigateurs.
+4. Corriger les défauts constatés avant d'élargir le périmètre.
+
+La publication de cette fiche décrit les fonctions observées dans le code de la bêta ; elle ne certifie pas les fonctions non testées.
