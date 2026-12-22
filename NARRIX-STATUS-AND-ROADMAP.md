@@ -7,6 +7,8 @@
 
 ---
 
+> **Mise à jour du 22 décembre 2026 (après ce dossier)** : les PR #1 et #2 sont réunies et testées sur `integration/pr1-pr2` (version 0.8, non publiée). Détail dans `CHANGELOG.md`. Les sections ci-dessous décrivent l'état avant cette intégration.
+
 ## 1. Résumé exécutif
 
 NARRIX est le logiciel de création, de préparation et d'organisation de mangas, webtoons et bandes dessinées. Il est distinct de neV.MANGA :
