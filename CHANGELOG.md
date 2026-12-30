@@ -21,7 +21,8 @@ Branche `integration/pr1-pr2` : regroupe la PR #1 (annuler/rétablir) et la PR #
 
 ### Non testé / limites
 - Testé sur Chromium seulement (pas Firefox, Safari ni appareil réel).
-- Quotas de stockage et très gros projets non testés ; mode de secours sans IndexedDB non testé.
+- Quotas de stockage et très gros projets non testés.
+- Deux assertions supplémentaires couvrent le secours `localStorage` lorsque IndexedDB est indisponible ; elles sont ajoutées à la suite, mais n'ont pas été exécutées pendant cette mission.
 - Sur écran de moins de 900 px, le panneau calques/titre/sens de lecture reste masqué.
 - Les anciens traits de gomme (0.7) restent des traits blancs.
 - Un seul projet actif : pas encore de bibliothèque.
