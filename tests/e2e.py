@@ -151,6 +151,22 @@ with sync_playwright() as pw:
     check('pas de débordement horizontal', m.evaluate('document.documentElement.scrollWidth <= innerWidth'))
     m.screenshot(path='/tmp/mobile.png'); pg.screenshot(path='/tmp/desktop.png')
     check('aucune erreur JavaScript', not errors)
+    # Secours localStorage lorsque IndexedDB est indisponible
+    fallback_ctx = browser.new_context(viewport={'width': 1366, 'height': 850}, accept_downloads=True)
+    fallback_ctx.add_init_script("""Object.defineProperty(window, 'indexedDB', { configurable: true, value: { open() { throw new Error('IndexedDB désactivé pour le test'); } } });""")
+    fallback_pg = fallback_ctx.new_page()
+    fallback_errors = []
+    fallback_pg.on('pageerror', lambda e: fallback_errors.append(str(e)))
+    fallback_pg.goto(URL)
+    stroke(fallback_pg, 120, 120, 320, 120)
+    fallback_pg.wait_for_timeout(500)
+    fallback_saved = fallback_pg.evaluate("localStorage.getItem('narrix-beta-project')")
+    check('secours localStorage utilisé sans IndexedDB', bool(fallback_saved))
+    fallback_pg.reload()
+    fallback_pg.wait_for_timeout(500)
+    check('projet conservé après rechargement sans IndexedDB', is_dark(pixel(fallback_pg, 220, 120)) and not fallback_errors)
+    fallback_ctx.close()
+
     browser.close()
 
 srv.terminate()
